@@ -5,7 +5,7 @@ import csv
 import hashlib
 import itertools
 import json
-from collections import Counter, defaultdict
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
@@ -270,8 +270,7 @@ def main() -> None:
     unexpected_pairs = baseline_pairs - source_pairs
 
     source_annotation_ids = {pair[0] for pair in source_pairs}
-    baseline_annotation_ids = {pair[0] for pair in baseline_pairs}
-    if source_annotation_ids - set(annotation_by_id):
+    if not all(annotation_id in annotation_by_id for annotation_id in source_annotation_ids):
         raise RuntimeError("Source manifests reference annotation IDs absent from source train JSON.")
 
     source_records = [
