@@ -315,7 +315,7 @@ def test_release_file_manifest_hashes(release_root: Path) -> None:
     assert files
 
     for row in files:
-        relative = Path(*row["relative_path"].split("/"))
+        relative = Path(row["relative_path"].replace("\\", "/"))
         file_path = release_root / relative
         assert file_path.is_file(), f"Manifest-listed file is absent: {relative}"
         assert file_path.stat().st_size == row["bytes"]
