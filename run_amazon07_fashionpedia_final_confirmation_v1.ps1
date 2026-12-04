@@ -1,17 +1,22 @@
 param(
-    [string]$DevelopmentRunRoot = "C:\Users\bjw-0\ML_Outputs\Amazon07_fashionpedia-attribute-reliability\runs\siglip2_lora_matched_head_development_v2_bf16_20260701T195803"
+    [string]$DevelopmentRunRoot,
+    [string]$OutputRoot = $env:FASHIONPEDIA_OUTPUT_ROOT,
+    [string]$DatasetRoot = $env:FASHIONPEDIA_DATASET_ROOT,
+    [string]$CacheRoot = $env:FASHIONPEDIA_CACHE_ROOT
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $env:PYTHONUTF8 = "1"
 
-$RepoRoot = "C:\Users\bjw-0\Downloads\Amazon07_fashionpedia-attribute-reliability"
-$OutputRoot = "C:\Users\bjw-0\ML_Outputs\Amazon07_fashionpedia-attribute-reliability"
-$DatasetRoot = "C:\Users\bjw-0\Downloads\Project_Data\Fashionpedia"
+$RepoRoot = $PSScriptRoot
+. (Join-Path $RepoRoot "scripts\resolve_launch_path.ps1")
+$OutputRoot = Resolve-LaunchPath $OutputRoot (Join-Path $HOME "ML_Outputs\Amazon07_fashionpedia-attribute-reliability")
+$CacheRoot = Resolve-LaunchPath $CacheRoot (Join-Path $HOME "ML_Cache\huggingface")
+$DatasetRoot = Resolve-LaunchPath $DatasetRoot (Join-Path $HOME "Downloads\Project_Data\Fashionpedia")
+$DevelopmentRunRoot = Resolve-LaunchPath $DevelopmentRunRoot (Join-Path $OutputRoot "runs\siglip2_lora_matched_head_development_v2_bf16_20260701T195803")
 $VenvPython = Join-Path $RepoRoot ".venv\Scripts\python.exe"
 $RunnerScript = Join-Path $RepoRoot "scripts\final_confirmation_fashionpedia_neckline_v1.py"
-$CacheRoot = "C:\Users\bjw-0\ML_Cache\huggingface"
 $ManifestRoot = Join-Path $OutputRoot "manifests\fashionpedia_neckline_attribute_v1b_group_stratified"
 $TrainManifest = Join-Path $ManifestRoot "train_manifest.csv"
 $DevManifest = Join-Path $ManifestRoot "dev_manifest.csv"
