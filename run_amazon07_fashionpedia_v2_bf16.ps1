@@ -5,12 +5,19 @@ Purpose: launch frozen-head and LoRA arms from a verified Python runner.
 The driver performs a Python syntax compile check before creating or launching a run.
 #>
 
+param(
+    [string]$OutputRoot = $env:FASHIONPEDIA_OUTPUT_ROOT,
+    [string]$CacheRoot = $env:FASHIONPEDIA_CACHE_ROOT
+)
+
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 
-$RepoRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
-$OutputRoot = "C:\Users\bjw-0\ML_Outputs\Amazon07_fashionpedia-attribute-reliability"
+$RepoRoot = $PSScriptRoot
+. (Join-Path $RepoRoot "scripts\resolve_launch_path.ps1")
+$OutputRoot = Resolve-LaunchPath $OutputRoot (Join-Path $HOME "ML_Outputs\Amazon07_fashionpedia-attribute-reliability")
+$CacheRoot = Resolve-LaunchPath $CacheRoot (Join-Path $HOME "ML_Cache\huggingface")
 $VenvPython = Join-Path $RepoRoot ".venv\Scripts\python.exe"
 $ManifestRoot = Join-Path $OutputRoot "manifests\fashionpedia_neckline_attribute_v1b_group_stratified"
 $TrainManifest = Join-Path $ManifestRoot "train_manifest.csv"
@@ -21,7 +28,6 @@ $LoraAuditJson = Join-Path $OutputRoot "siglip2_vision_lora_target_audit.json"
 $BF16PreflightJson = Join-Path $OutputRoot "siglip2_bf16_one_update_preflight.json"
 $ConfigRoot = Join-Path $RepoRoot "configs"
 $ScriptRoot = Join-Path $RepoRoot "scripts"
-$CacheRoot = "C:\Users\bjw-0\ML_Cache\huggingface"
 $LogRoot = Join-Path $OutputRoot "logs\siglip2_lora_matched_head_development_v2_bf16"
 $ConfigPath = Join-Path $ConfigRoot "siglip2_lora_matched_head_development_v2_bf16.json"
 $ArmScript = Join-Path $ScriptRoot "run_siglip2_matched_head_arm_v2_bf16.py"
