@@ -85,3 +85,7 @@ docs/                   Evidence, CI, release, and reproducibility documentation
 ## Data and model access
 
 Raw Fashionpedia images and annotations, Hugging Face model cache, local checkpoints, and full release evidence archives are intentionally not committed to Git. Follow the applicable dataset and pretrained-model terms before obtaining or using those resources.
+
+## Windows launcher paths
+
+The batch scripts in `scripts/` resolve the checkout from the script location and use `.venv\Scripts\python.exe`. Set `VAR_OUTPUT_ROOT` to the directory containing `manifests` and `runs` and `VAR_MODEL_CACHE` to the Hugging Face cache to reuse existing files. The defaults are `%USERPROFILE%\ML_Outputs\Amazon07_fashionpedia-attribute-reliability` and `%USERPROFILE%\ML_Cache\huggingface`. The scripts create log directories as needed.
