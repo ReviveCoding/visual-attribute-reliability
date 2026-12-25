@@ -89,3 +89,5 @@ Raw Fashionpedia images and annotations, Hugging Face model cache, local checkpo
 ## Windows launcher paths
 
 The batch scripts in `scripts/` resolve the checkout from the script location and use `.venv\Scripts\python.exe`. Set `VAR_OUTPUT_ROOT` to the directory containing `manifests` and `runs` and `VAR_MODEL_CACHE` to the Hugging Face cache to reuse existing files. The defaults are `%USERPROFILE%\ML_Outputs\Amazon07_fashionpedia-attribute-reliability` and `%USERPROFILE%\ML_Cache\huggingface`. The scripts create log directories as needed.
+
+[Technical report](TECHNICAL_REPORT.md)
