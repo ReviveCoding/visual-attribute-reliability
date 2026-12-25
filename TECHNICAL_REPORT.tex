@@ -1,0 +1,190 @@
+% Build with pdfLaTeX. All tables and references are embedded.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier,geometry,booktabs,tabularx,xcolor,graphicx,hyperref}
+\geometry{top=1.08in,bottom=1.02in,left=1.04in,right=1.04in,headheight=16pt,headsep=23pt,footskip=34pt}
+\definecolor{Ink}{HTML}{162F46}
+\definecolor{Teal}{HTML}{006E68}
+\definecolor{Mist}{HTML}{EDF5F3}
+\definecolor{Muted}{HTML}{455D6A}
+\hypersetup{pdftitle={Adapting visual attention for neckline classification},pdfauthor={Jinwoo Bae},colorlinks=true,urlcolor=Teal,linkcolor=Teal,pdfdisplaydoctitle=true}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{4.5pt}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\sffamily\color{Ink}#1\par}\nobreak}
+\newcommand{\kicker}[1]{{\sffamily\bfseries\small\color{Teal}#1\par}\nobreak}
+\newcommand{\chaptertitle}[2]{\newpage\pdfbookmark[0]{#2}{part\thepage}\kicker{#1}\vspace{1pt}{\raggedright\color{Ink}\sffamily\fontsize{21}{24}\selectfont\bfseries #2\par}\vspace{5pt}}
+\newcommand{\mathline}[1]{\par\begingroup
+\setlength{\fboxsep}{9pt}\sbox0{$\displaystyle #1$}
+\colorbox{Mist}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][c]{\color{Ink}\ifdim\wd0>.92\linewidth\resizebox{.92\linewidth}{!}{\usebox0}\else\usebox0\fi}}\par\endgroup}
+\newcommand{\entry}[2]{\par\noindent\hangindent=2.7em\hangafter=1\makebox[2.7em][l]{\textsf{\bfseries\color{Muted}#1}}#2\par}
+\makeatletter
+\def\ps@research{\def\@oddhead{\hbox to\textwidth{\color{Teal}\rule{15pt}{3pt}\hspace{7pt}\small\sffamily\bfseries RESEARCH\hfill\color{Muted}\footnotesize visual-attribute-reliability}}
+\def\@oddfoot{\hbox to\textwidth{\sffamily\footnotesize\color{Muted}Jinwoo Bae\hfill Technical report\quad\textcolor{Teal}{\bfseries\thepage}}}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\begin{document}
+\color{Ink}
+\linespread{1.075}\selectfont
+
+
+\pdfbookmark[0]{Adapting visual attention for neckline classification}{opening}
+
+\kicker{01\quad RESEARCH QUESTION}
+
+{\raggedright\fontsize{25}{28}\selectfont\sffamily\bfseries Adapting visual attention for neckline classification\par}
+
+{\small\sffamily Jinwoo Bae\quad\textcolor{Muted}{25 December 2026}\par}
+
+\textcolor{Teal}{\rule{\linewidth}{.9pt}}
+
+This Fashionpedia study asks how much a small trainable change inside the vision encoder adds beyond fitting a classifier on frozen features. Both arms use the same SigLIP2 image encoder family and a 5,383-parameter classification head.
+
+\sub{Main finding}
+
+Among the 135 instances with changed correctness, 93 favored attention adaptation. This establishes the accuracy contrast exactly. The class identities of the changed predictions determine their effect on macro-F1.
+
+\sub{Eligibility and separation}
+
+Category 33 instances must have positive box area and exactly one of the seven target neckline attributes. Zero-target and multiple-target instances fall outside this single-label task. The rule was determined from source training data. Group by image before splitting to prevent two instances from the same photograph entering different partitions.
+
+The source manifest contains 16,635 training and 4,165 development instances. The adaptation arm adds 589,824 trainable parameters across 48 vision-attention projection modules. Development selected epoch six for the frozen control and epoch five for LoRA. Both choices preceded the official validation comparison.
+
+\medskip
+
+\par\begingroup\sffamily\footnotesize\setlength{\parskip}{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.4\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.24\dimexpr\linewidth-18pt\relax}@{}}
+\toprule
+\bfseries\color{Teal} Comparison & \bfseries\color{Teal} Endpoint & \bfseries\color{Teal} Study scope \\
+\midrule
+Frozen head and attention adaptation & Seven-class macro-F1 & Held-out images \\
+\bottomrule
+\end{tabular}\par\endgroup
+
+\vfill{\small\sffamily\color{Muted}Source revision\quad\href{https://github.com/ReviveCoding/visual-attribute-reliability/tree/496ef5863eca0f809d2de07e9b2c4b5bc4efe6f9}{\texttt{496ef5863eca}}\hfill Recorded evidence \enspace 2\quad Analysis \enspace 3\quad Audit \enspace 4\par}
+
+\normalsize
+
+\chaptertitle{02\quad EVIDENCE}{Experimental record}
+
+\begingroup 
+
+\sub{Confirmation on 654 instances}
+
+\par\begingroup\sffamily\small\setlength{\parskip}{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.45498\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.27251\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.27251\dimexpr\linewidth-18pt\relax}@{}}
+\toprule
+\bfseries\color{Teal} Metric & \bfseries\color{Teal} Frozen & \bfseries\color{Teal} Attention LoRA \\
+\midrule
+Macro-F1 & 0.579770 & 0.668109 \\
+Raw top-label ECE & 0.083956 & 0.065230 \\
+\bottomrule
+\end{tabular}\par\endgroup
+
+The 644 validation images have no overlap with the source partitions. Macro-F1 rose by 8.83 percentage points. In the saved predictions, LoRA repaired 93 errors and introduced 42. Both arms missed 164 instances, leaving 355 correct under both. The net 51 additional successes imply a 7.80 percentage point accuracy gain. Macro-F1 differs because it averages class-level F1 rather than instance outcomes.
+
+\sub{Numerical check}
+
+\mathline{355+93+42+164=654,\qquad51/654\approx0.07798}
+
+Both models were correct on 355 instances. The frozen model was correct on 397 in total, and the adapted model on 448. These counts supply an accuracy check independent of the class-level averaging.
+
+\endgroup
+
+\chaptertitle{03\quad ANALYSIS}{How instance accuracy and macro-F1 diverge}
+
+Let $n_j$ denote true class support, $m_j$ predicted class support and $t_j$ true positives for class $j$. Assume each evaluated class has positive combined support. In a single-label task each repaired prediction can change two class denominators.
+
+\sub{Proposition}
+
+Micro-F1 equals accuracy on this closed set. Macro-F1 is an unweighted average of ratios and need not change by the same amount.
+
+\mathline{F_{\rm micro}=\frac{2\sum_j t_j}{\sum_j(n_j+m_j)}=\frac{\sum_j t_j}{N},\qquad F_{\rm macro}=\frac17\sum_j\frac{2t_j}{n_j+m_j}.}
+
+\textbf{Derivation.} Each instance contributes once to true support and once to predicted support. Both sums equal $N$, establishing the first equality to accuracy. For the macro measure an extra true positive in a small class can have a larger influence. The four paired cells total 654 instances, which explains why the image count cannot serve as the accuracy denominator.
+
+\sub{Sensitivity to assumptions}
+
+\par\begingroup\sffamily\small\setlength{\parskip}{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.32\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.34\dimexpr\linewidth-18pt\relax}@{}}
+\toprule
+\bfseries\color{Teal} Fixes among 135 changes & \bfseries\color{Teal} Net correct & \bfseries\color{Teal} Accuracy change, pp \\
+\midrule
+60 & \ensuremath{-}15 & \ensuremath{-}2.293578 \\
+67 & \ensuremath{-}1 & \ensuremath{-}0.152905 \\
+68 & 1 & 0.152905 \\
+80 & 25 & 3.82263 \\
+93 & 51 & 7.798165 \\
+100 & 65 & 9.938838 \\
+\bottomrule
+\end{tabular}\par\endgroup
+
+The row with 93 fixes gives the observed contrast. Neighboring rows leave the number of disagreements fixed and reassign their direction. An image with several eligible instances can change more than one row of the prediction file.
+
+\chaptertitle{04\quad VERIFICATION}{Dependence within a group}
+
+\kicker{Audit unit\quad source photograph}
+
+Recover one prediction per eligible instance for each frozen epoch. Tabulate the two confusion matrices using the same class order. Aggregate changed correctness by image before resampling to retain dependence. Check calibration on raw probabilities separately from any temperature fit.
+
+\sub{Statistical considerations}
+
+When several observations share the same source, the independent sampling unit can be much larger than a row. For a paired comparison let $S_g$ be the sum of signed differences within group $g$ and $N_g$ the number of eligible rows. The row-weighted target and the equal-group target are
+
+\mathline{\widehat D_r=\frac{\sum_g S_g}{\sum_g N_g},\qquad \widehat D_g=\frac1G\sum_g\frac{S_g}{N_g}.}
+
+The first estimates a change for a typical row. The second gives each source equal influence regardless of its length. When a study specifies one target, the other is a sensitivity analysis. Equal-sized groups make the two estimates coincide.
+
+For a paired cluster bootstrap, sample group identifiers with replacement. Copy all observations of the selected group into both arms with the same multiplicity. Recompute the complete statistic within each draw, including any ratio or class average. A rowwise draw would detach measurements that share circumstances. With only a few independent groups, report individual differences and the result of omitting each group.
+
+\sub{Verification}
+
+Run {\small\texttt{python -B scripts/\allowbreak{}validate\_documentation.py}} and the fixture contract tests for the public evidence. The transition analysis uses saved predictions without selecting another epoch. The raw calibration comparison does not establish an advantage after calibration. The study covers this seven-class subset, with no independent replication on another catalog.
+
+\chaptertitle{05\quad SOURCES}{Evidence and references}
+
+\sub{visual-attribute-reliability}
+
+{\small\sffamily\color{Muted}The repository links below identify the evidence revision. The additional calculations on pages 2 and 3 use the stated inputs and assumptions.\par}
+
+\begingroup\small\raggedright
+
+\entry{R1}{\href{https://github.com/ReviveCoding/visual-attribute-reliability/blob/496ef5863eca0f809d2de07e9b2c4b5bc4efe6f9/README.md}{Project documentation}}
+
+\entry{R2}{\href{https://github.com/ReviveCoding/visual-attribute-reliability/blob/496ef5863eca0f809d2de07e9b2c4b5bc4efe6f9/docs/EVIDENCE.md}{docs/\allowbreak{}EVIDENCE.md}}
+
+\entry{R3}{\href{https://github.com/ReviveCoding/visual-attribute-reliability/blob/496ef5863eca0f809d2de07e9b2c4b5bc4efe6f9/docs/FORENSICS.md}{docs/\allowbreak{}FORENSICS.md}}
+
+\entry{R4}{\href{https://github.com/ReviveCoding/visual-attribute-reliability/blob/496ef5863eca0f809d2de07e9b2c4b5bc4efe6f9/docs/LOCAL_EVIDENCE_RELEASE.md}{docs/\allowbreak{}LOCAL\_\allowbreak{}EVIDENCE\_\allowbreak{}RELEASE.md}}
+
+\entry{R5}{\href{https://github.com/ReviveCoding/visual-attribute-reliability/blob/496ef5863eca0f809d2de07e9b2c4b5bc4efe6f9/docs/REPRODUCIBILITY.md}{docs/\allowbreak{}REPRODUCIBILITY.md}}
+
+\endgroup
+
+\sub{Methods and data}
+
+Fashionpedia [M1] defines the attribute ontology. LoRA [M2] restricts which parameters are adapted. Matched correctness [M3] provides an accuracy check but does not recover the class-specific confusion matrices needed for macro-F1.
+
+\begingroup\small\raggedright
+
+\entry{M1}{\href{https://arxiv.org/abs/2004.12276}{Menglin Jia et al. (2020). Fashionpedia: Ontology, Segmentation, and an Attribute Localization Dataset. arXiv 2004.12276.}}
+
+\entry{M2}{\href{https://arxiv.org/abs/2106.09685}{Edward J. Hu et al. (2021). LoRA: Low-Rank Adaptation of Large Language Models. arXiv 2106.09685.}}
+
+\entry{M3}{\href{https://doi.org/10.1007/BF02295996}{Q. McNemar (1947). Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages. Psychometrika. 10.1007/BF02295996}}
+
+\entry{M4}{\href{https://doi.org/10.1214/aos/1176344552}{B. Efron (1979). Bootstrap Methods: Another Look at the Jackknife. Annals of Statistics. 10.1214/aos/1176344552}}
+
+\endgroup
+
+\vfill\textcolor{Teal}{\rule{\linewidth}{.5pt}}
+
+{\small\sffamily\href{https://github.com/ReviveCoding/visual-attribute-reliability}{ReviveCoding / visual-attribute-reliability}\par}
+
+\end{document}
