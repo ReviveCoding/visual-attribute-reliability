@@ -93,3 +93,9 @@ The batch scripts in `scripts/` resolve the checkout from the script location an
 ## Technical report
 
 [PDF](TECHNICAL_REPORT.pdf) · [LaTeX source](TECHNICAL_REPORT.tex) · [Short report](TECHNICAL_REPORT.md)
+
+## Pretrained weights and inference
+
+Download the two seven-class heads and the 589,824-parameter vision LoRA adapter used for the matched Fashionpedia comparison. The SigLIP2 encoder is obtained separately.
+
+[Download the weights](https://github.com/ReviveCoding/visual-attribute-reliability/releases/tag/neckline-weights-v1) · [Run inference and reproduce the checks](WEIGHTS.md) · [Inference code](scripts/infer_neckline.py)
